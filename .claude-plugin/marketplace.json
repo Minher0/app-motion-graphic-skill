@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-marketplace.json",
+  "name": "app-motion-graphic-skill",
+  "owner": {
+    "name": "Minher0",
+    "url": "https://github.com/Minher0"
+  },
+  "description": "Metrolist-grade motion and UI/UX design skills for Claude Code",
+  "plugins": [
+    {
+      "name": "app-motion-design",
+      "displayName": "App Motion & UI Design System (Metrolist-grade)",
+      "source": {
+        "source": "github",
+        "repo": "Minher0/app-motion-graphic-skill"
+      },
+      "description": "Always-on motion + UI/UX design doctrine (springs, transitions, gestures, components, accessibility) and a /motion-audit command for existing apps",
+      "homepage": "https://github.com/Minher0/app-motion-graphic-skill",
+      "repository": "https://github.com/Minher0/app-motion-graphic-skill",
+      "keywords": ["motion", "animation", "ui", "ux", "design-system", "audit"],
+      "category": "Design",
+      "tags": ["motion-design", "animation", "ui", "ux", "design-system", "accessibility"]
+    }
+  ]
+}
