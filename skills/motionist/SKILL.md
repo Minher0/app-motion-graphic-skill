@@ -1,9 +1,9 @@
 ---
-name: app-motion-design
+name: motionist
 description: Always-on motion + UI/UX design system distilled from the Metrolist app (Material 3 Expressive, Compose Multiplatform). Use it for ANY task that creates, changes or reviews user-facing UI in any stack - Jetpack Compose/KMP, Android Views, SwiftUI/UIKit, Flutter, React/Vue/Svelte/plain CSS, React Native - screens, components, animations, transitions, gestures (drag, swipe, sheets, pagers, reorder), loading states, theming and color, typography, spacing, adaptive layout, haptics, focus and accessibility. Gives exact spring/duration/easing tokens, physics and gesture recipes, transition and component specs, performance and reduced-motion rules, so the result feels as polished as Metrolist. Use it even for vague asks like "make it smoother", "add an animation", "polish this screen" or "build a player/bottom sheet".
 ---
 
-# App Motion & Design System (Metrolist-grade)
+# Motionist - motion & UI design system (Metrolist-grade)
 
 This skill is a distilled, platform-neutral version of how **Metrolist** (an open-source
 Material 3 Expressive music client for Android, iOS and desktop, built with Compose
@@ -242,4 +242,4 @@ Load only what the task needs; each file stands alone.
 | `references/platform-flutter.md` | Flutter code |
 | `references/platform-react-native.md` | React Native (Reanimated, Gesture Handler) code |
 
-For an audit of an existing app, use the companion `motion-audit` skill (`/motion-audit`).
+For an audit of an existing app, use the companion `motionist-audit` skill (`/motionist-audit`).

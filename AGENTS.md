@@ -1,24 +1,24 @@
 # Agent instructions
 
-This repository *is* the app-motion-design skill set: a Metrolist-grade motion and UI/UX
+This repository *is* the motionist skill set: a Metrolist-grade motion and UI/UX
 design standard packaged for Claude Code (plugin + skills) and for any other coding agent
 (this file). The block below is the portable standard; `install.sh` copies it into other
 projects with the right paths.
 
-<!-- app-motion-design:begin -->
+<!-- motionist:begin -->
 ## UI, motion and UX standard (always on)
 
-This project follows the **app-motion-design** system, a Metrolist-grade motion and UI/UX
+This project follows the **motionist** system, a Metrolist-grade motion and UI/UX
 standard (Material 3 Expressive). Apply it to every change that touches user-facing UI:
 screens, components, styles, animations, transitions, gestures, loading states, theming,
 layout and accessibility, in any stack.
 
-**Before writing UI code**, read `skills/app-motion-design/SKILL.md`, then the reference
-that matches the task in `skills/app-motion-design/references/` (transitions, gestures,
+**Before writing UI code**, read `skills/motionist/SKILL.md`, then the reference
+that matches the task in `skills/motionist/references/` (transitions, gestures,
 components, media, design system, accessibility, performance) and the platform file for this
 stack (`platform-compose.md`, `platform-swiftui.md`, `platform-web.md`,
 `platform-flutter.md`, `platform-react-native.md`). Convert springs with
-`python3 skills/app-motion-design/scripts/spring_tokens.py --token <name>`.
+`python3 skills/motionist/scripts/spring_tokens.py --token <name>`.
 
 **Non-negotiables**
 1. Spatial motion (position, size, scale, shape) uses springs: fast (zeta 0.6, k 800), default
@@ -51,8 +51,8 @@ stack (`platform-compose.md`, `platform-swiftui.md`, `platform-web.md`,
 animations, keyboard, screen reader, 200 % font, RTL, light/dark; confirm no per-frame layout.
 
 **Auditing**: to audit or score existing UI, follow
-`skills/motion-audit/SKILL.md` (scanner: `python3 skills/motion-audit/scripts/motion_scan.py <path>`).
-<!-- app-motion-design:end -->
+`skills/motionist-audit/SKILL.md` (scanner: `python3 skills/motionist-audit/scripts/motion_scan.py <path>`).
+<!-- motionist:end -->
 
 ## Working on this repository
 
@@ -60,8 +60,8 @@ animations, keyboard, screen reader, 200 % font, RTL, light/dark; confirm no per
   Keep each `SKILL.md` under 500 lines and its `description` under 1024 characters.
 - Every number in the references must come from the Metrolist source or the Material 3
   tokens it uses; mark derived guidance (platform translations) as such. Regenerate spring
-  conversions with `python3 skills/app-motion-design/scripts/spring_tokens.py --table --css`.
+  conversions with `python3 skills/motionist/scripts/spring_tokens.py --table --css`.
 - After changing the scanner, run it on a real project and on a fixture with known smells:
-  `python3 -I skills/motion-audit/scripts/motion_scan.py <path>`.
+  `python3 -I skills/motionist-audit/scripts/motion_scan.py <path>`.
 - Keep `templates/agents-block.md`, `AGENTS.md` and `hooks/always-on.md` consistent when the
   doctrine changes, then rebuild `dist/` with `scripts/package.sh`.

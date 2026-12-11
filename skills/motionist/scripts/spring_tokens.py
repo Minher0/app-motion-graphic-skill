@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Spring token converter for the app-motion-design skill.
+"""Spring token converter for the motionist skill.
 
 Converts a damped spring (stiffness k, damping ratio zeta, mass m) into the
 parameters every UI stack understands, so one motion system can be reproduced

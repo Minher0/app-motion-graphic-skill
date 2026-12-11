@@ -31,8 +31,8 @@ for skill in sorted(os.listdir("skills")):
     if lines > 500: fail(f"{p}: {lines} lines (keep under 500)")
     print(f"ok   {p} ({lines} lines, description {len(desc)} chars)")
 
-# 2. Internal links: references/*.md, scripts/*.py and ../app-motion-design paths mentioned in markdown
-pattern = re.compile(r"(?:\.\./)*(?:app-motion-design/|motion-audit/)?(?:references|scripts)/[\w.-]+\.(?:md|py)")
+# 2. Internal links: references/*.md, scripts/*.py and ../motionist paths mentioned in markdown
+pattern = re.compile(r"(?:\.\./)*(?:motionist/|motionist-audit/)?(?:references|scripts)/[\w.-]+\.(?:md|py)")
 for dirpath, _, files in os.walk("skills"):
     for f in files:
         if not f.endswith(".md"):
@@ -47,7 +47,7 @@ for dirpath, _, files in os.walk("skills"):
                 fail(f"{path}: broken reference {ref}")
         # bare reference file names mentioned in backticks (e.g. `gestures-physics.md`)
         for name in set(re.findall(r"`([\w-]+\.md)`", open(path, encoding="utf-8").read())):
-            if name in {"SKILL.md", "AGENTS.md", "CLAUDE.md", "README.md", "report.md", "motion-audit-report.md", "ui-audit.md"}:
+            if name in {"SKILL.md", "AGENTS.md", "CLAUDE.md", "README.md", "report.md", "motionist-audit-report.md", "ui-audit.md"}:
                 continue
             found = any(os.path.exists(os.path.join("skills", s, "references", name)) for s in os.listdir("skills"))
             if not found:
@@ -63,6 +63,6 @@ for j in (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "hook
 sys.exit(0 if ok else 1)
 PY
 
-python3 -I skills/app-motion-design/scripts/spring_tokens.py --token defaultSpatial >/dev/null && echo "ok   spring_tokens.py"
-python3 -I skills/motion-audit/scripts/motion_scan.py skills --format json >/dev/null && echo "ok   motion_scan.py"
+python3 -I skills/motionist/scripts/spring_tokens.py --token defaultSpatial >/dev/null && echo "ok   spring_tokens.py"
+python3 -I skills/motionist-audit/scripts/motion_scan.py skills --format json >/dev/null && echo "ok   motion_scan.py"
 echo "All checks passed."

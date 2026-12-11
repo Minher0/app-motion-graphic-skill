@@ -1,4 +1,4 @@
-# App Motion & UI Design System — skills « niveau Metrolist »
+# Motionist — motion & design UI/UX « niveau Metrolist »
 
 Un système de **motion design et de design UI/UX** extrait de l'application
 [Metrolist](https://github.com/MetrolistGroup/Metrolist) (client YouTube Music Material 3
@@ -7,8 +7,13 @@ Expressive pour Android, iOS et desktop, en Compose Multiplatform), condensé en
 
 | Skill | Mode | Rôle |
 |---|---|---|
-| `app-motion-design` | **toujours actif** | La doctrine complète : 16 lois, tokens exacts (ressorts, durées, easings, amplitudes, seuils), recettes de transitions, gestes, composants, médias, paroles synchronisées, performance, accessibilité, design system (couleurs, typo, formes, espacements, layout adaptatif), et traductions pour Compose, SwiftUI/UIKit, Web, Flutter et React Native. |
-| `motion-audit` | **commande** `/motion-audit` | Audite une application existante : scanner statique multi-stack, grille de notation sur 100 (12 catégories), rapport avec preuves `fichier:ligne`, plan de correction priorisé, et mode `--fix` qui applique les corrections. |
+| `motionist` | **toujours actif** | La doctrine complète : 16 lois, tokens exacts (ressorts, durées, easings, amplitudes, seuils), recettes de transitions, gestes, composants, médias, paroles synchronisées, performance, accessibilité, design system (couleurs, typo, formes, espacements, layout adaptatif), et traductions pour Compose, SwiftUI/UIKit, Web, Flutter et React Native. |
+| `motionist-audit` | **commande** `/motionist-audit` | Audite une application existante : scanner statique multi-stack, grille de notation sur 100 (12 catégories), rapport avec preuves `fichier:ligne`, plan de correction priorisé, et mode `--fix` qui applique les corrections. |
+
+Tout est préfixé **`motionist`** : tapez `/motionist` dans Claude Code pour voir les deux
+commandes d'un coup (`/motionist` charge la doctrine à la demande, `/motionist-audit` lance
+l'audit). Installées via le plugin, elles peuvent aussi s'afficher sous la forme
+`/motionist:motionist` et `/motionist:motionist-audit`.
 
 Toutes les valeurs viennent du code source de Metrolist ou des tokens Material 3 qu'il
 utilise (vérifiés dans les sources `androidx.compose.material3`).
@@ -43,8 +48,8 @@ utilise (vérifiés dans les sources `androidx.compose.material3`).
 .claude-plugin/marketplace.json   marketplace (installation en une commande)
 hooks/hooks.json                  hook SessionStart → rend le skill toujours actif
 hooks/always-on.md                rappel injecté à chaque session
-skills/app-motion-design/         SKILL.md + 17 références + spring_tokens.py
-skills/motion-audit/              SKILL.md + rubrique, gabarit de rapport, playbook + motion_scan.py
+skills/motionist/                 SKILL.md + 17 références + spring_tokens.py
+skills/motionist-audit/           SKILL.md + rubrique, gabarit de rapport, playbook + motion_scan.py
 templates/agents-block.md         bloc portable pour AGENTS.md (Codex, Cursor, Copilot, Gemini…)
 AGENTS.md / CLAUDE.md             instructions pour les agents qui travaillent sur ce dépôt
 install.sh                        installation sans plugin (perso ou par projet)
@@ -58,13 +63,18 @@ dist/*.skill                      skills prêts à importer dans claude.ai
 
 ```
 /plugin marketplace add Minher0/app-motion-graphic-skill
-/plugin install app-motion-design@app-motion-graphic-skill
+/plugin install motionist@motionist
 ```
 
 Le plugin installe les deux skills et un hook `SessionStart` qui rappelle la doctrine au
 début de chaque session : le skill est actif sur tout travail d'interface, sans avoir à le
-demander. (La marketplace lit la branche par défaut du dépôt : fusionnez cette branche dans
-`main` pour l'activer.)
+demander.
+
+> **Vous aviez installé la version 1 (`app-motion-design` / `/motion-audit`) ?**
+> Plugin : `/plugin uninstall app-motion-design@app-motion-graphic-skill`, puis
+> `/plugin marketplace update` (ou retirez et rajoutez la marketplace) et installez
+> `motionist@motionist`. Sans plugin : relancez `./install.sh` (avec les mêmes options) ;
+> il supprime les anciens dossiers et remplace l'ancien bloc.
 
 ### 2. Claude Code — sans plugin
 
@@ -72,12 +82,12 @@ demander. (La marketplace lit la branche par défaut du dépôt : fusionnez cett
 git clone https://github.com/Minher0/app-motion-graphic-skill && cd app-motion-graphic-skill
 ./install.sh                     # tous vos projets : ~/.claude/skills + bloc « toujours actif » dans ~/.claude/CLAUDE.md
 ./install.sh --project ~/mon-app # un projet : .claude/skills + AGENTS.md + import dans CLAUDE.md
-./install.sh --uninstall         # retire tout (les fichiers modifiés ont une sauvegarde .bak-app-motion-design)
+./install.sh --uninstall         # retire tout (les fichiers modifiés ont une sauvegarde .bak-motionist)
 ```
 
 ### 3. claude.ai
 
-Importez `dist/app-motion-design.skill` et `dist/motion-audit.skill` dans
+Importez `dist/motionist.skill` et `dist/motionist-audit.skill` dans
 *Paramètres → Capacités → Skills*. Pour un effet « toujours actif », ajoutez aussi le contenu
 de `hooks/always-on.md` aux instructions de votre projet.
 
@@ -101,11 +111,11 @@ L'agent applique les tokens, les recettes et la checklist de fin.
 **Mode commande** — auditer une application existante :
 
 ```
-/motion-audit                                  audit complet du projet courant
-/motion-audit apps/mobile --scope motion       seulement le motion (M1–M7)
-/motion-audit --quick                          triage rapide, rapport d'une page
-/motion-audit --scope design --out docs/ui-audit.md
-/motion-audit --fix                            audit puis corrections P0/P1 (demande avant les gros changements)
+/motionist-audit                              audit complet du projet courant
+/motionist-audit apps/mobile --scope motion   seulement le motion (M1–M7)
+/motionist-audit --quick                      triage rapide, rapport d'une page
+/motionist-audit --scope design --out docs/ui-audit.md
+/motionist-audit --fix                        audit puis corrections P0/P1 (demande avant les gros changements)
 ```
 
 Le rapport contient : verdict et note /100 (S à E), tableau des 12 catégories, priorités,
@@ -115,16 +125,16 @@ quick wins, feuille de route et plan de vérification.
 **Outils autonomes**
 
 ```bash
-python3 skills/motion-audit/scripts/motion_scan.py <chemin>          # triage statique multi-stack
-python3 skills/app-motion-design/scripts/spring_tokens.py --table    # ressorts → SwiftUI / Flutter / CSS…
-python3 skills/app-motion-design/scripts/spring_tokens.py --token defaultSpatial
+python3 skills/motionist-audit/scripts/motion_scan.py <chemin>   # triage statique multi-stack
+python3 skills/motionist/scripts/spring_tokens.py --table           # ressorts → SwiftUI / Flutter / CSS…
+python3 skills/motionist/scripts/spring_tokens.py --token defaultSpatial
 ```
 
 Exemple : le scanner sur Metrolist (1 972 fichiers, 3 s) détecte Compose, 207 signaux de
 ressorts/tokens, ratio de ressorts 0,68, 20 contrôles reduce-motion, et signale 23 durées et
 18 rayons distincts à consolider.
 
-## Contenu des références (`skills/app-motion-design/references/`)
+## Contenu des références (`skills/motionist/references/`)
 
 | Fichier | Sujet |
 |---|---|
@@ -163,10 +173,10 @@ scripts/package.sh   # régénère dist/*.skill
 
 ### English summary
 
-Two skills distilled from the Metrolist app: `app-motion-design` (always-on motion + UI/UX
+Motionist: two skills distilled from the Metrolist app: `motionist` (always-on motion + UI/UX
 design doctrine with exact Material 3 Expressive spring tokens, transition/gesture/component
 recipes, performance and accessibility rules, and platform translations for Compose, SwiftUI,
-web, Flutter and React Native) and `motion-audit` (`/motion-audit` command: multi-stack static
+web, Flutter and React Native) and `motionist-audit` (`/motionist-audit` command: multi-stack static
 scanner, 12-category /100 rubric, evidence-based report, optional `--fix`). Install as a
 Claude Code plugin (`/plugin marketplace add Minher0/app-motion-graphic-skill`), with
 `install.sh`, as `.skill` uploads for claude.ai, or via `AGENTS.md` for any other agent.

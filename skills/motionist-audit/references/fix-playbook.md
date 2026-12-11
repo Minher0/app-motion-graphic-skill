@@ -1,7 +1,7 @@
 # Fix playbook
 
 How to turn each common finding into a fix, in the project's own stack. Code recipes live in
-`../../app-motion-design/references/platform-*.md`; this file gives the decision rules and the
+`../../motionist/references/platform-*.md`; this file gives the decision rules and the
 migration maps.
 
 ## Contents

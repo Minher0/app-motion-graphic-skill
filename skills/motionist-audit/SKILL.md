@@ -1,28 +1,28 @@
 ---
-name: motion-audit
-description: Command-mode audit of an existing app's motion graphics and UI/UX design against the Metrolist-grade standard of the app-motion-design skill. Use when the user runs /motion-audit or asks to audit, review, grade, score or benchmark the animations, transitions, gestures, micro-interactions, motion performance, reduced-motion support, design system (color, type, shape, spacing), components, layout or UX polish of an app or codebase (Compose/Android, SwiftUI/UIKit, Flutter, React/Vue/Svelte/CSS, React Native), or asks why an app feels janky or cheap and how to fix it. Produces a scored report with file:line evidence and a prioritized fix plan; with --fix it then applies the fixes.
+name: motionist-audit
+description: Command-mode audit of an existing app's motion graphics and UI/UX design against the Metrolist-grade standard of the motionist skill. Use when the user runs /motionist-audit or asks to audit, review, grade, score or benchmark the animations, transitions, gestures, micro-interactions, motion performance, reduced-motion support, design system (color, type, shape, spacing), components, layout or UX polish of an app or codebase (Compose/Android, SwiftUI/UIKit, Flutter, React/Vue/Svelte/CSS, React Native), or asks why an app feels janky or cheap and how to fix it. Produces a scored report with file:line evidence and a prioritized fix plan; with --fix it then applies the fixes.
 ---
 
-# /motion-audit - Metrolist-grade motion & UI/UX audit
+# /motionist-audit - Motionist motion & UI/UX audit (Metrolist-grade)
 
 Audit an existing application and tell its owners, with evidence, how far its motion and
-interface are from the quality bar defined by the `app-motion-design` skill (distilled from
+interface are from the quality bar defined by the `motionist` skill (distilled from
 the Metrolist app), what to fix first, and how. Optionally apply the fixes.
 
 ## Usage
 
 ```
-/motion-audit                                   full audit of the current project
-/motion-audit apps/mobile --scope motion        only motion categories (M1-M7) for a sub-folder
-/motion-audit --quick                           fast triage: scanner + key flows, one-page report
-/motion-audit --scope design --out docs/ui-audit.md
-/motion-audit --fix                             audit, then fix P0/P1 issues (asks before broad changes)
+/motionist-audit                              full audit of the current project
+/motionist-audit apps/mobile --scope motion   only motion categories (M1-M7) for a sub-folder
+/motionist-audit --quick                      fast triage: scanner + key flows, one-page report
+/motionist-audit --scope design --out docs/ui-audit.md
+/motionist-audit --fix                        audit, then fix P0/P1 issues (asks before broad changes)
 ```
 
 Arguments for this run: `$ARGUMENTS`
 
 If that line is empty or shows a literal placeholder, use the defaults: path = project root,
-scope = all, full mode, no fixes, report written to `motion-audit-report.md` at the project
+scope = all, full mode, no fixes, report written to `motionist-audit-report.md` at the project
 root (or the `--out` path).
 
 Scopes: `motion` = M1-M7, `design` = D1-D2 (+ visual parts of D3), `ux` = D3-D5,
@@ -33,9 +33,9 @@ Scopes: `motion` = M1-M7, `design` = D1-D2 (+ visual parts of D3), `ux` = D3-D5,
 
 ### 1. Prepare
 - Parse the arguments. Write the report in the language the user writes in.
-- Read the doctrine: `../app-motion-design/SKILL.md` (relative to this skill's directory;
-  if the skills were installed separately, find `app-motion-design/SKILL.md` among the
-  installed skills). Then read `references/rubric.md`. Open other `app-motion-design`
+- Read the doctrine: `../motionist/SKILL.md` (relative to this skill's directory;
+  if the skills were installed separately, find `motionist/SKILL.md` among the
+  installed skills). Then read `references/rubric.md`. Open other `motionist`
   references only when a category needs them (e.g. `gestures-physics.md` for M3).
 
 ### 2. Triage with the scanner
@@ -59,7 +59,7 @@ there rather than enumerating every file.
 
 ### 4. Evaluate each category in scope
 For each rubric criterion, collect evidence (`path:line`, what happens, how often) and compare
-it with the reference behavior and token from `app-motion-design`. Discard scanner false
+it with the reference behavior and token from `motionist`. Discard scanner false
 positives and keep a count of them for the appendix. Group repeated issues into one finding
 with an occurrence count and representative locations.
 
@@ -82,7 +82,7 @@ instead of guessing.
 Write the report with `references/report-template.md` (keep its section order). Every finding
 needs: severity (P0/P1/P2), effort (S/M/L), evidence, impact, the Metrolist reference
 behavior/token, and a concrete fix in the project's own stack and conventions (use
-`references/fix-playbook.md` and the platform files of `app-motion-design`). List strengths
+`references/fix-playbook.md` and the platform files of `motionist`). List strengths
 too - they tell the team what to preserve.
 
 ### 7. Reply in chat
@@ -129,4 +129,4 @@ and write a one-page report: verdict, scorecard, top 10 findings, quick wins.
 | `references/detection-patterns.md` | grep recipes per stack and dynamic checks |
 | `references/report-template.md` | mandatory report structure |
 | `references/fix-playbook.md` | finding -> fix recipes per stack, token migration maps |
-| `../app-motion-design/` | the reference doctrine, tokens and platform recipes |
+| `../motionist/` | the reference doctrine, tokens and platform recipes |

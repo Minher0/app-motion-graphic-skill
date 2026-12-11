@@ -1,5 +1,5 @@
 {
-  "description": "Keeps the app-motion-design skill always active by reminding Claude of it at the start of every session.",
+  "description": "Keeps the motionist skill always active by reminding Claude of it at the start of every session.",
   "hooks": {
     "SessionStart": [
       {

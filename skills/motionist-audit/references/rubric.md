@@ -14,7 +14,7 @@ Twelve categories: seven for motion (60 points) and five for design/UX (40 point
 | E | < 35 | No motion system; harmful or broken motion |
 
 Anchor scale: **0** absent or harmful, **1** ad hoc, **2** basic and partly consistent,
-**3** good and systematic, **4** reference quality (matches the app-motion-design doctrine).
+**3** good and systematic, **4** reference quality (matches the motionist doctrine).
 
 ---
 

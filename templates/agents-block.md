@@ -1,17 +1,17 @@
-<!-- app-motion-design:begin -->
+<!-- motionist:begin -->
 ## UI, motion and UX standard (always on)
 
-This project follows the **app-motion-design** system, a Metrolist-grade motion and UI/UX
+This project follows the **motionist** system, a Metrolist-grade motion and UI/UX
 standard (Material 3 Expressive). Apply it to every change that touches user-facing UI:
 screens, components, styles, animations, transitions, gestures, loading states, theming,
 layout and accessibility, in any stack.
 
-**Before writing UI code**, read `{{SKILLS_DIR}}/app-motion-design/SKILL.md`, then the reference
-that matches the task in `{{SKILLS_DIR}}/app-motion-design/references/` (transitions, gestures,
+**Before writing UI code**, read `{{SKILLS_DIR}}/motionist/SKILL.md`, then the reference
+that matches the task in `{{SKILLS_DIR}}/motionist/references/` (transitions, gestures,
 components, media, design system, accessibility, performance) and the platform file for this
 stack (`platform-compose.md`, `platform-swiftui.md`, `platform-web.md`,
 `platform-flutter.md`, `platform-react-native.md`). Convert springs with
-`python3 {{SKILLS_DIR}}/app-motion-design/scripts/spring_tokens.py --token <name>`.
+`python3 {{SKILLS_DIR}}/motionist/scripts/spring_tokens.py --token <name>`.
 
 **Non-negotiables**
 1. Spatial motion (position, size, scale, shape) uses springs: fast (zeta 0.6, k 800), default
@@ -44,5 +44,5 @@ stack (`platform-compose.md`, `platform-swiftui.md`, `platform-web.md`,
 animations, keyboard, screen reader, 200 % font, RTL, light/dark; confirm no per-frame layout.
 
 **Auditing**: to audit or score existing UI, follow
-`{{SKILLS_DIR}}/motion-audit/SKILL.md` (scanner: `python3 {{SKILLS_DIR}}/motion-audit/scripts/motion_scan.py <path>`).
-<!-- app-motion-design:end -->
+`{{SKILLS_DIR}}/motionist-audit/SKILL.md` (scanner: `python3 {{SKILLS_DIR}}/motionist-audit/scripts/motion_scan.py <path>`).
+<!-- motionist:end -->

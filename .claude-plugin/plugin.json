@@ -1,9 +1,9 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
-  "name": "app-motion-design",
-  "displayName": "App Motion & UI Design System (Metrolist-grade)",
-  "version": "1.0.0",
-  "description": "Always-on motion graphics + UI/UX design system distilled from the Metrolist app (Material 3 Expressive): exact spring/easing tokens, transitions, gestures, components, performance and accessibility rules for any stack, plus a /motion-audit command that scores existing apps and fixes them.",
+  "name": "motionist",
+  "displayName": "Motionist - Metrolist-grade motion & UI design",
+  "version": "2.0.0",
+  "description": "Always-on motion graphics + UI/UX design system distilled from the Metrolist app (Material 3 Expressive): exact spring/easing tokens, transitions, gestures, components, performance and accessibility rules for any stack, plus a /motionist-audit command that scores existing apps and fixes them.",
   "author": {
     "name": "Minher0",
     "url": "https://github.com/Minher0"

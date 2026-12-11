@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
 .DS_Store
-*.bak-app-motion-design
+*.bak-motionist
 *-workspace/
+*.bak-app-motion-design

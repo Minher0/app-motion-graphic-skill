@@ -7,7 +7,7 @@ Write in the user's language; keep code, tokens and file paths as they are.
 # Motion & UI/UX audit - <App name>
 
 > Date: <YYYY-MM-DD> - Scope: <all | motion | design | ux | a11y | perf> - Mode: <full | quick>
-> Stacks: <detected stacks> - Reference: Metrolist-grade (`app-motion-design`)
+> Stacks: <detected stacks> - Reference: Metrolist-grade (`motionist`)
 > Verified: <static analysis | build | tests | dynamic checks performed> - Not verified: <...>
 
 ## 1. Verdict

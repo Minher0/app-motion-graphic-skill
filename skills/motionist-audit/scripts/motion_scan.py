@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static motion & UI scanner for the motion-audit skill.
+"""Static motion & UI scanner for the motionist-audit skill.
 
 Walks a codebase, detects UI stacks (Jetpack Compose, Android Views, SwiftUI, UIKit,
 Flutter, React Native, web CSS/JS, Tailwind), and reports *signals* (good practices found)
@@ -437,7 +437,7 @@ def to_markdown(r: dict) -> str:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Static motion & UI scanner (motion-audit skill)")
+    p = argparse.ArgumentParser(description="Static motion & UI scanner (motionist-audit skill)")
     p.add_argument("path", nargs="?", default=".")
     p.add_argument("--format", choices=("md", "json"), default="md")
     p.add_argument("--examples", type=int, default=5, help="examples kept per rule")
